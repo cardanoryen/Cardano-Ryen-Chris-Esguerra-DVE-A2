@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DECKY — Modular Deck System</title>
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Google Model Viewer -->
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+  </script>
+</head>
+
+<body>
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement">
+    A MODULAR TABLETOP SYSTEM · DESIGNED TO ADAPT
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="#" class="logo">DECKY<span>®</span></a>
+    <nav>
+      <a href="#product">The Product</a>
+      <a href="#explore">Explore</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#product" class="nav-link">Discover ↓</a>
+
+      <details class="cart-menu" id="cartMenu">
+        <summary class="cart-toggle" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </summary>
+
+        <div class="cart-panel">
+          <div class="cart-panel-heading">
+            <span class="eyebrow">YOUR BAG</span>
+            <span class="cart-panel-count" id="cartPanelCount">0 ITEMS</span>
+          </div>
+
+          <p class="cart-empty" id="cartEmpty">Your bag is empty.</p>
+
+          <div class="cart-line" id="cartLine" hidden>
+            <div class="cart-line-copy">
+              <strong>DECKY — Modular Deck System</strong>
+              <span id="cartItemQuantity">1 × $13.99</span>
+            </div>
+            <strong id="cartLineTotal">$13.99</strong>
+          </div>
+
+          <div class="cart-subtotal">
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">$0.00</strong>
+          </div>
+
+          <button type="button" class="clear-cart-btn" id="clearCartBtn" disabled>
+            Clear bag
+          </button>
+          <p class="cart-note">Demo shopping bag · checkout is not connected.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="product">
+      <div class="hero-heading">
+        <p class="eyebrow">OBJECT NO. 01 — MODULAR FURNITURE</p>
+        <h1>More than<br>a tabletop.</h1>
+        <p class="hero-subtitle">
+          One table. Multiple possibilities.
+          Designed to unfold, adapt and transform.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 3D MODEL -->
+      <div class="viewer-container" id="explore">
+        <div class="viewer-top">
+          <span>01 / INTERACTIVE 3D MODEL</span>
+          <span>DRAG TO ORBIT · SCROLL TO ZOOM</span>
+        </div>
+
+        <model-viewer
+          id="deckyViewer"
+          src="DVE DECKY VARIANT &amp; ANIMATION.glb"
+          alt="DECKY modular transforming tabletop"
+          ar
+          ar-modes="scene-viewer webxr quick-look"
+          camera-controls
+          interaction-prompt="auto"
+          touch-action="pan-y"
+          tone-mapping="neutral"
+          shadow-intensity="1"
+          exposure="1"
+          environment-image="neutral"
+          camera-orbit="-87.04deg 78.35deg 0.3525m"
+          field-of-view="30deg"
+          interpolation-decay="200"
+          loading="eager">
+
+          <!-- HOTSPOT 1: TOP DECK (UPPER WHITE PIECE / MESH 0) -->
+          <button type="button"
+            class="Hotspot"
+            slot="hotspot-top-deck"
+            data-surface="0 0 6551 6417 6554 0.333 0.333 0.334"
+            data-visibility-attribute="visible">
+            <span class="hotspot-dot"></span>
+            <span class="HotspotAnnotation">Top Deck</span>
+          </button>
+
+          <!-- HOTSPOT 2: CENTRAL DECK (BLUE MAIN PIECE / MESH 2) -->
+          <button type="button"
+            class="Hotspot"
+            slot="hotspot-central-deck"
+            data-surface="2 0 10243 10244 10447 0.333 0.333 0.334"
+            data-visibility-attribute="visible">
+            <span class="hotspot-dot"></span>
+            <span class="HotspotAnnotation">Central Deck</span>
+          </button>
+
+          <!-- HOTSPOT 3: BOTTOM DECK (RIGHT WHITE PIECE / MESH 1) -->
+          <button type="button"
+            class="Hotspot"
+            slot="hotspot-bottom-deck"
+            data-surface="1 0 6359 6361 6451 0.333 0.333 0.334"
+            data-visibility-attribute="visible">
+            <span class="hotspot-dot"></span>
+            <span class="HotspotAnnotation">Bottom Deck</span>
+          </button>
+
+          <!-- HOTSPOT 4: MINI DECK (MESH 3) -->
+          <button type="button"
+            class="Hotspot"
+            slot="hotspot-mini-deck"
+            data-surface="3 0 8850 8852 8865 0.333 0.333 0.334"
+            data-visibility-attribute="visible">
+            <span class="hotspot-dot"></span>
+            <span class="HotspotAnnotation">Mini Deck</span>
+          </button>
+
+          <!-- LOADING PROGRESS BAR -->
+          <div class="progress-bar" slot="progress-bar">
+            <div class="update-bar"></div>
+          </div>
+
+          <!-- AR BUTTON -->
+          <button type="button" slot="ar-button" class="ar-button">
+            View in your space ↗
+          </button>
+        </model-viewer>
+
+        <!-- VIEWER CAPTION + CAMERA VIEW BUTTONS -->
+        <div class="viewer-caption">
+          <span class="viewer-caption-text">DECKY — MODULAR DECK SYSTEM</span>
+
+          <div class="viewer-view-controls" aria-label="Camera views">
+            <span class="view-label">VIEW</span>
+            <div class="view-options">
+              <button type="button" class="view-btn" data-view="top">Top</button>
+              <button type="button" class="view-btn" data-view="side">Side</button>
+              <button type="button" class="view-btn active" data-view="angled">Angled</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT INFORMATION -->
+    <section class="product-section">
+      <div class="product-description">
+        <p class="eyebrow">DECKY · OBJECT NO. 01</p>
+        <div class="product-title-row">
+          <h2>The Decky Table</h2>
+          <div class="product-price" aria-label="Discounted price $13.99, reduced from $20">
+            <span class="sale-price">$13.99</span>
+            <span class="was-price">Was <s>$20</s></span>
+            <span class="discount-badge">30% OFF</span>
+          </div>
+        </div>
+
+        <p>
+          A transforming tabletop designed for flexible,
+          collaborative environments. Unfolding from a
+          compact triangular form into a larger hexagonal
+          surface, DECKY adapts to the way people work,
+          interact and create.
+        </p>
+
+        <div class="product-highlights" aria-label="Product highlights">
+          <div class="highlight-item">
+            <span class="highlight-number">01</span>
+            <span><strong>Compact form</strong><small>Starts as a compact triangular tabletop.</small></span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-number">02</span>
+            <span><strong>Transforms to expand</strong><small>Unfolds into a larger hexagonal surface.</small></span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-number">03</span>
+            <span><strong>Three finishes</strong><small>Explore V1, V2 and V3 in the 3D viewer.</small></span>
+          </div>
+        </div>
+
+        <div class="product-accordions">
+          <details class="product-detail">
+            <summary>How DECKY transforms <span>+</span></summary>
+            <p>Explore the model above and use the Explode control to view the Scene animation.</p>
+          </details>
+          <details class="product-detail">
+            <summary>Material and finish options <span>+</span></summary>
+            <p>Choose between the three available model variants: V1, V2 and V3.</p>
+          </details>
+          <details class="product-detail">
+            <summary>3D and AR preview <span>+</span></summary>
+            <p>Drag to rotate the model, use the view presets, or select “View in your space” on a supported device.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- PRODUCT CONTROLS -->
+      <div class="product-controls">
+        <!-- MATERIAL VARIANTS -->
+        <div class="control-group">
+          <div class="control-heading">
+            <span>Material / Finish</span>
+            <span id="variantLabel">V1</span>
+          </div>
+          <div class="variant-options">
+            <button type="button" class="variant-btn active" data-variant="v1">
+              <span class="swatch swatch-v1"></span> V1
+            </button>
+            <button type="button" class="variant-btn" data-variant="v2">
+              <span class="swatch swatch-v2"></span> V2
+            </button>
+            <button type="button" class="variant-btn" data-variant="v3">
+              <span class="swatch swatch-v3"></span> V3
+            </button>
+          </div>
+        </div>
+
+        <!-- QUANTITY AND ADD TO BAG -->
+        <div class="control-group purchase-group">
+          <div class="control-heading">
+            <span>Quantity</span>
+            <span>SALE PRICE · $13.99</span>
+          </div>
+
+          <div class="purchase-row">
+            <div class="quantity-stepper" aria-label="Choose quantity">
+              <button type="button" id="decreaseQuantity" aria-label="Decrease quantity">−</button>
+              <output id="quantityValue" aria-live="polite">1</output>
+              <button type="button" id="increaseQuantity" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button type="button" class="add-to-bag-btn" id="addToBagBtn">
+              <span>Add to bag</span>
+              <span>$13.99</span>
+            </button>
+          </div>
+
+          <p class="purchase-note">Discounted from <s>$20</s> · Save $6.01</p>
+        </div>
+
+        <!-- EXPLODE ANIMATION -->
+        <div class="control-group">
+          <div class="control-heading">
+            <span>Animation</span>
+            <span>SCENE</span>
+          </div>
+          <div class="button-options">
+            <button type="button" class="animation-btn" id="playAnimation">Explode ↗</button>
+            <button type="button" class="animation-btn reset-btn" id="resetAnimation">Reset ↺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <a href="#" class="logo">DECKY<span>®</span></a>
+      <span>DESIGNED TO ADAPT. BUILT TO TRANSFORM.</span>
+      <span>OBJECT NO. 01</span>
+    </footer>
+  </main>
+
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
